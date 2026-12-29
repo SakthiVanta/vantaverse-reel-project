@@ -68,7 +68,7 @@ export const UnreadCounter: React.FC<{to: number; top?: number}> = ({to, top = 5
         <div style={{width: 92, height: 92, borderRadius: 24, background: '#25D366', display: 'grid', placeItems: 'center'}}><svg width="56" height="56" viewBox="0 0 24 24" fill="white"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
         <div>
           <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 120, color: 'white', lineHeight: 1}}>{n}</div>
-          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: '#b9c3d6'}}>unread enquiries</div>
+          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: '#b9c3d6'}}>பதில் போகாதவை</div>
         </div>
       </div>
     </AbsoluteFill>
@@ -77,13 +77,13 @@ export const UnreadCounter: React.FC<{to: number; top?: number}> = ({to, top = 5
 
 // ---------- Chat bubbles flying around Selvam ----------
 const BUBBLES = [
-  {t: 'Rate enna anna?', x: 120, y: 520, d: 0, blur: 0},
-  {t: 'Stock irukka?', x: 610, y: 600, d: 6, blur: 2},
-  {t: '1HP motor price?', x: 90, y: 760, d: 12, blur: 3},
-  {t: 'Quote anuppunga', x: 640, y: 820, d: 18, blur: 0},
-  {t: 'Delivery eppo?', x: 160, y: 980, d: 26, blur: 4},
-  {t: 'Anna reply pls 🙏', x: 600, y: 1040, d: 34, blur: 1},
-  {t: 'Hello??', x: 380, y: 440, d: 44, blur: 5},
+  {t: 'விலை என்ன?', x: 120, y: 520, d: 0, blur: 0},
+  {t: 'கருப்பு கலர் இருக்கா?', x: 500, y: 600, d: 6, blur: 2},
+  {t: 'பெட்டி எவ்ளோ?', x: 90, y: 760, d: 12, blur: 3},
+  {t: 'படம் அனுப்புங்க', x: 560, y: 820, d: 18, blur: 0},
+  {t: 'ஸ்கூல் பை இருக்கா?', x: 160, y: 980, d: 26, blur: 4},
+  {t: 'அண்ணா பதில் சொல்லுங்க 🙏', x: 420, y: 1040, d: 34, blur: 1},
+  {t: 'ஹலோ??', x: 380, y: 440, d: 44, blur: 5},
 ];
 export const ChatBubbles: React.FC = () => {
   const frame = useCurrentFrame();
@@ -165,15 +165,15 @@ export const SplitCompare: React.FC = () => {
     <div style={{transform: `scale(${s})`, background: 'rgba(255,255,255,0.95)', borderRadius: 28, padding: '26px 30px', width: 420, boxShadow: '0 18px 50px rgba(0,0,0,0.35)', fontFamily: FONT}}>
       <div style={{fontWeight: 800, fontSize: 34, color: '#333'}}>{title}</div>
       <div style={{fontWeight: 900, fontSize: 64, color: good ? '#1b8a4b' : '#c62828', marginTop: 6}}>{time}</div>
-      <div style={{fontWeight: 700, fontSize: 28, color: '#666'}}>to reply</div>
+      <div style={{fontWeight: 700, fontSize: 28, color: '#666'}}>பதில் வர</div>
     </div>
   );
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 539, top: 0, bottom: 0, width: 3, background: 'rgba(255,255,255,0.7)'}} />
-      <div style={{position: 'absolute', top: 420, left: 50}}>{card('Selvam Pump Spares', '3 hrs', false, a)}</div>
-      <div style={{position: 'absolute', top: 420, right: 50}}>{card('Kumar Motors', '2 min', true, b)}</div>
-      <div style={{position: 'absolute', top: 760, right: 90, transform: `scale(${tick})`, background: '#1b8a4b', color: 'white', fontFamily: FONT, fontWeight: 900, fontSize: 44, padding: '16px 30px', borderRadius: 999}}>Order confirmed ✓</div>
+      <div style={{position: 'absolute', top: 420, left: 50}}>{card('பாலா கடை', '2 மணி', false, a)}</div>
+      <div style={{position: 'absolute', top: 420, right: 50}}>{card('ஆன்லைன்', '1 நிமிஷம்', true, b)}</div>
+      <div style={{position: 'absolute', top: 760, right: 90, transform: `scale(${tick})`, background: '#1b8a4b', color: 'white', fontFamily: FONT, fontWeight: 900, fontSize: 44, padding: '16px 30px', borderRadius: 999}}>ஆன்லைன்ல ஆர்டர் ✓</div>
     </AbsoluteFill>
   );
 };
@@ -200,10 +200,10 @@ export const LightSweep: React.FC<{text: string}> = ({text}) => {
 
 // ---------- The AI agent's flow, built step by step ----------
 const STEPS = [
-  {t: 'New message', s: '"1HP motor rate?"', icon: '1'},
-  {t: 'Stock checked', s: '4 in stock', icon: '2'},
-  {t: 'Rate added', s: 'from your price list', icon: '3'},
-  {t: 'Quote sent', s: 'PDF on WhatsApp', icon: '4'},
+  {t: 'படம் வந்தது', s: '"இந்தப் பை எவ்ளோ?"', icon: '1'},
+  {t: 'பை கண்டுபிடிச்சது', s: '24" பெட்டி', icon: '2'},
+  {t: 'விலை + நிறம்', s: '₹2,400 · 3 நிறங்கள்', icon: '3'},
+  {t: 'ஆர்டர் எடுத்தது', s: 'நாளைக்கு வாங்கிக்கலாம்', icon: '4'},
 ];
 export const AgentFlow: React.FC = () => {
   const frame = useCurrentFrame();
@@ -211,7 +211,7 @@ export const AgentFlow: React.FC = () => {
   const secs = Math.min(40, Math.round(interpolate(frame, [10, 120], [0, 40], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})));
   return (
     <AbsoluteFill style={{alignItems: 'center', top: 300}}>
-      <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BRAND.accentGlow, letterSpacing: 6, marginBottom: 22}}>VANTAVERSE AI AGENT</div>
+      <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BRAND.accentGlow, letterSpacing: 6, marginBottom: 22}}>VANTAVERSE AI</div>
       {STEPS.map((st, i) => {
         const d = 8 + i * 26;
         const s = pop(frame, fps, d, 12);
@@ -233,7 +233,7 @@ export const AgentFlow: React.FC = () => {
         );
       })}
       <div style={{marginTop: 30, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: 'white', background: 'rgba(0,0,0,0.5)', padding: '12px 36px', borderRadius: 999}}>
-        00:{String(secs).padStart(2, '0')} sec
+        00:{String(secs).padStart(2, '0')} நொடி
       </div>
     </AbsoluteFill>
   );
@@ -244,22 +244,22 @@ export const OrdersPanel: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const rows = [
-    {n: 'Ravi, Tiruppur', i: '1HP motor ×2', a: '₹14,800'},
-    {n: 'Lakshmi Agro', i: 'PVC pipes ×40', a: '₹9,200'},
-    {n: 'Arun Farms', i: 'Submersible pump', a: '₹21,500'},
-    {n: 'KGM Textiles', i: 'Valves ×12', a: '₹6,300'},
-    {n: 'Sri Ganesh', i: 'Starter panel', a: '₹4,900'},
+    {n: 'பிரியா', i: 'பெட்டி 24"', a: '₹2,400'},
+    {n: 'கார்த்திக்', i: 'லேப்டாப் பை', a: '₹1,100'},
+    {n: 'திவ்யா', i: 'ஸ்கூல் பை ×2', a: '₹1,300'},
+    {n: 'இம்ரான்', i: 'பயணப் பை', a: '₹950'},
+    {n: 'மீனா', i: 'கைப்பை', a: '₹850'},
   ];
   const count = Math.round(interpolate(frame, [20, 90], [0, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const follow = pop(frame, fps, 0);
   return (
     <AbsoluteFill style={{alignItems: 'center', top: 250}}>
       <div style={{transform: `scale(${follow})`, fontFamily: FONT, fontWeight: 700, fontSize: 34, color: '#0b1a12', background: '#dcf8c6', padding: '18px 28px', borderRadius: 26, marginBottom: 26, boxShadow: '0 12px 30px rgba(0,0,0,0.3)'}}>
-        Auto follow-up, 9:00 AM: "Quote pidichudha? Order confirm pannalama?"
+        காலை 9 மணி: "பை ரெடியா இருக்கு. எப்போ வர்றீங்க?"
       </div>
       <div style={{width: 860, background: 'rgba(255,255,255,0.95)', borderRadius: 30, padding: 26, boxShadow: '0 20px 60px rgba(0,0,0,0.4)', fontFamily: FONT}}>
         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12}}>
-          <div style={{fontWeight: 900, fontSize: 40, color: '#111'}}>Orders confirmed</div>
+          <div style={{fontWeight: 900, fontSize: 40, color: '#111'}}>உறுதியான ஆர்டர்</div>
           <div style={{fontWeight: 900, fontSize: 64, color: '#1b8a4b'}}>{count}</div>
         </div>
         {rows.map((r, i) => {
@@ -303,7 +303,7 @@ export const EndCard: React.FC = () => {
       </div>
       <div style={{opacity: tag, fontFamily: FONT, fontWeight: 700, fontSize: 48, color: '#cfd8ff', marginTop: 34}}>{BRAND.tagline}</div>
       <div style={{transform: `scale(${dm * pulse})`, marginTop: 90, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: '#0b0f1a', background: `linear-gradient(90deg, ${BRAND.highlight}, #ffe98a)`, padding: '26px 60px', borderRadius: 999, boxShadow: '0 20px 60px rgba(255,216,77,0.35)'}}>
-        DM பண்ணுங்க →
+        கமெண்ட்: BAG 👇
       </div>
       <div style={{opacity: tag, fontFamily: FONT, fontWeight: 700, fontSize: 42, color: 'white', marginTop: 50, letterSpacing: 2}}>{BRAND.url}</div>
     </AbsoluteFill>

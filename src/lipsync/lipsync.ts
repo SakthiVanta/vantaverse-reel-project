@@ -4,6 +4,7 @@
 // Otherwise a procedural "talking" pattern is used so previews still move.
 import cues from './visemes.json';
 import ampData from './amp.json';
+import voice from '../voice.json';
 import {FPS, LINES} from '../script';
 
 export type Mouth = {open: number; wide: number; round: number};
@@ -36,10 +37,10 @@ const hash = (n: number) => {
   return s - Math.floor(s);
 };
 
-export const HAS_VOICE = true; // false = silent preview with procedural mouth
+export const HAS_VOICE = voice.ready; // false = silent preview with procedural mouth
 
 export const mouthAt = (absFrame: number): Mouth => {
-  const line = LINES.find((l) => l.speaker === 'SELVAM' && absFrame >= l.from && absFrame < l.to);
+  const line = LINES.find((l) => l.speaker === 'OWNER' && absFrame >= l.from && absFrame < l.to);
   if (!line) return SHAPES.X;
   const t = (absFrame - line.from) / FPS;
   const real = CUES[line.id]?.mouthCues;
@@ -75,4 +76,4 @@ export const mouthAt = (absFrame: number): Mouth => {
 };
 
 export const isSpeaking = (absFrame: number) =>
-  LINES.some((l) => l.speaker === 'SELVAM' && absFrame >= l.from && absFrame < l.to);
+  LINES.some((l) => l.speaker === 'OWNER' && absFrame >= l.from && absFrame < l.to);

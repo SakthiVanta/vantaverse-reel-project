@@ -25,7 +25,7 @@ const rnd = (i: number) => {
 // Clear-coat car paint.
 const Paint: React.FC<{color: string}> = ({color}) => <meshPhysicalMaterial color={color} roughness={0.35} metalness={0.3} clearcoat={1} clearcoatRoughness={0.08} />;
 
-const Motor: React.FC<{position: [number, number, number]; color: string; scale?: number}> = ({position, color, scale = 1}) => (
+export const Motor: React.FC<{position: [number, number, number]; color: string; scale?: number}> = ({position, color, scale = 1}) => (
   <group position={position} scale={scale}>
     <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
       <cylinderGeometry args={[0.11, 0.11, 0.26, 28]} />
@@ -51,6 +51,27 @@ const Motor: React.FC<{position: [number, number, number]; color: string; scale?
     <RoundedBox args={[0.22, 0.04, 0.17]} radius={0.01} position={[0, -0.12, 0]}>
       <meshStandardMaterial color="#2a2a2a" roughness={0.6} />
     </RoundedBox>
+  </group>
+);
+
+// Backpacks, trolley cases and handbags for the bag shop.
+const Bag: React.FC<{position: [number, number, number]; color: string; kind: number; scale?: number}> = ({position, color, kind, scale = 1}) => (
+  <group position={position} scale={scale}>
+    <RoundedBox args={kind === 1 ? [0.24, 0.34, 0.16] : kind === 2 ? [0.3, 0.2, 0.13] : [0.26, 0.28, 0.17]} radius={kind === 0 ? 0.08 : 0.035} castShadow>
+      <meshPhysicalMaterial color={color} roughness={0.45} clearcoat={0.5} />
+    </RoundedBox>
+    <mesh position={[0, kind === 1 ? 0.19 : kind === 2 ? 0.1 : 0.15, 0]}>
+      <torusGeometry args={[kind === 2 ? 0.09 : 0.05, 0.012, 8, 20, Math.PI]} />
+      <meshStandardMaterial color="#222" roughness={0.6} />
+    </mesh>
+    <mesh position={[0, -0.03, kind === 2 ? 0.07 : 0.088]}>
+      <boxGeometry args={[0.18, kind === 1 ? 0.22 : 0.09, 0.012]} />
+      <meshStandardMaterial color={color} roughness={0.8} />
+    </mesh>
+    <mesh position={[0, kind === 1 ? 0.085 : 0.02, kind === 2 ? 0.08 : 0.098]}>
+      <boxGeometry args={[0.16, 0.008, 0.004]} />
+      <meshStandardMaterial color="#d9d4c7" metalness={0.9} roughness={0.2} />
+    </mesh>
   </group>
 );
 
@@ -228,8 +249,8 @@ export const Shop: React.FC<ShopProps> = ({time = 'day', clockHours = 11, phoneG
   const night = time === 'night';
   const sign = useTextTexture(
     [
-      {text: 'SELVAM PUMP SPARES', size: 74, color: '#fff4d6'},
-      {text: 'Motors  •  Pipes  •  Fittings  •  Since 1998', size: 34, color: '#ffd27a', weight: 600},
+      {text: 'BALA BAGS', size: 100, color: '#fff4d6'},
+      {text: 'School  •  Travel  •  Handbags  •  Madurai', size: 34, color: '#ffd27a', weight: 600},
     ],
     '#7a1f2b',
     1024,
@@ -237,9 +258,9 @@ export const Shop: React.FC<ShopProps> = ({time = 'day', clockHours = 11, phoneG
   );
   const calendar = useTextTexture(
     [
-      {text: 'DECEMBER', size: 54, color: '#b3261e'},
-      {text: '2026', size: 90, color: '#b3261e'},
-      {text: 'SRI MURUGAN TRADERS', size: 30, color: '#333', weight: 700},
+      {text: 'JANUARY', size: 54, color: '#b3261e'},
+      {text: '2027', size: 90, color: '#b3261e'},
+      {text: 'PONGAL SEASON', size: 30, color: '#333', weight: 700},
     ],
     '#fff6e0',
     512,
@@ -248,16 +269,16 @@ export const Shop: React.FC<ShopProps> = ({time = 'day', clockHours = 11, phoneG
   const board = useTextTexture(
     [
       {text: "TODAY'S RATE", size: 56, color: '#ffffff'},
-      {text: '0.5 HP ....... 4,950', size: 40, color: '#f4f0d0', weight: 600},
-      {text: '1 HP ......... 7,400', size: 40, color: '#f4f0d0', weight: 600},
-      {text: '2 HP ........ 11,800', size: 40, color: '#f4f0d0', weight: 600},
+      {text: 'School bag ..... 650', size: 40, color: '#f4f0d0', weight: 600},
+      {text: 'Handbag ........ 850', size: 40, color: '#f4f0d0', weight: 600},
+      {text: 'Trolley ...... 2,400', size: 40, color: '#f4f0d0', weight: 600},
     ],
     '#1f2a24',
     512,
     384,
   );
   const shelfItems = useMemo(() => {
-    const colors = ['#2c5d8f', '#3e7d4f', '#1f6f8b', '#b8442e', '#2c5d8f', '#3e7d4f'];
+    const colors = ['#c2185b', '#1565c0', '#00897b', '#e65100', '#5e35b1', '#263238'];
     const labels = ['1HP MOTOR', 'PVC VALVE', 'STARTER', 'BEARING', 'COUPLING', 'IMPELLER'];
     const out: {x: number; y: number; c: string; kind: number; s: number; label: string}[] = [];
     let i = 0;
@@ -362,36 +383,17 @@ export const Shop: React.FC<ShopProps> = ({time = 'day', clockHours = 11, phoneG
           ))}
         </group>
       ))}
-      {shelfItems.map((it, i) =>
-        it.kind === 0 ? (
-          <Motor key={i} position={[it.x, it.y + 0.025 + 0.14 * it.s * 0.85, -1.34]} color={it.c} scale={it.s * 0.85} />
-        ) : (
-          <LabelBox key={i} position={[it.x, it.y + 0.025 + 0.1 * it.s, -1.34]} size={[0.3, 0.2 * it.s, 0.26]} label={it.label} tint={rnd(i) > 0.5 ? '#c9a46a' : '#b08850'} />
-        ),
-      )}
+      {shelfItems.map((it, i) => {
+        const kind = (i * 7) % 3;
+        const half = kind === 1 ? 0.17 : kind === 2 ? 0.1 : 0.14;
+        return <Bag key={i} position={[it.x, it.y + 0.025 + half * it.s, -1.34]} color={it.c} kind={kind} scale={it.s} />;
+      })}
       <FramedPicture position={[0, 2.68, -1.53]} />
       <Lamp position={[-0.55, 2.0, -1.32]} frame={frame} />
-      {/* pipes stacked on the left, hose coils on the right wall */}
-      <Instances limit={12} castShadow>
-        <cylinderGeometry args={[0.04, 0.04, 2.0, 16]} />
-        <meshStandardMaterial roughness={0.4} />
-        {Array.from({length: 12}).map((_, i) => (
-          <Instance key={i} position={[-2.0, 0.06 + Math.floor(i / 4) * 0.085, 0.1 + (i % 4) * 0.09]} rotation={[Math.PI / 2, 0, 0]} color={i % 3 ? '#e8e8e8' : '#4b7bd1'} />
-        ))}
-      </Instances>
-      {[0.4, 1.1].map((z, i) => (
-        <mesh key={z} position={[2.17, 2.0 - i * 0.15, z]} rotation={[0, Math.PI / 2, 0]} castShadow>
-          <torusGeometry args={[0.24, 0.035, 10, 32]} />
-          <meshPhysicalMaterial color={i ? '#2e7d32' : '#1565c0'} roughness={0.35} clearcoat={0.6} />
-        </mesh>
+      {/* trolley cases standing along the left wall */}
+      {[-0.9, -0.45, 0, 0.45].map((z, i) => (
+        <Bag key={z} position={[-2.0, 0.34, z]} color={['#1565c0', '#c2185b', '#263238', '#00897b'][i]} kind={1} scale={1.9} />
       ))}
-      {/* side wall bins of small fittings */}
-      {Array.from({length: 12}).map((_, i) => (
-        <RoundedBox key={i} args={[0.22, 0.14, 0.2]} radius={0.015} position={[-2.12, 1.4 + Math.floor(i / 4) * 0.2, -0.9 + (i % 4) * 0.26]} rotation={[0, Math.PI / 2, 0]}>
-          <meshStandardMaterial color={['#d32f2f', '#1976d2', '#fbc02d', '#388e3c'][i % 4]} roughness={0.45} />
-        </RoundedBox>
-      ))}
-
       {/* wall clock, calendar and rate board */}
       <Clock position={[1.35, 2.75, -1.53]} hours={clockHours} />
       <mesh position={[-1.4, 2.65, -1.54]}>
@@ -783,7 +785,7 @@ export const Street: React.FC<{lit?: boolean; rival?: boolean; sky?: SkyMood; fr
           h={x === 0 ? 5.2 : 4 + rnd(i) * 3}
           color={x === 0 ? '#e9d9b4' : northColors[i % northColors.length]}
           facing={1}
-          signText={x === 0 ? 'SELVAM PUMP SPARES' : ['TEXTILES', 'MOBILES', '', 'HARDWARES', 'BAKERY', 'MEDICALS'][i]}
+          signText={x === 0 ? 'BALA BAGS' : ['TEXTILES', 'MOBILES', '', 'HARDWARES', 'BAKERY', 'MEDICALS'][i]}
           signBg={x === 0 ? '#7a1f2b' : ['#245a8c', '#2d6b3c', '#444', '#8c5a24', '#a23b6b', '#1f6f6a'][i]}
           awning={x === 0 ? ['#7a1f2b', '#f1e6cf'] : i % 2 ? ['#2d6b8c', '#f1e6cf'] : ['#c7772d', '#f1e6cf']}
           lit={lit}
@@ -801,7 +803,7 @@ export const Street: React.FC<{lit?: boolean; rival?: boolean; sky?: SkyMood; fr
             h={4.2 + rnd(i + 9) * 2.5}
             color={x === 1 ? '#bcd3e6' : southColors[i % southColors.length]}
             facing={-1}
-            signText={x === 1 ? 'KUMAR MOTORS' : ['STATIONERY', 'TEA STALL', '', 'TAILORS', 'JEWELLERY'][i]}
+            signText={x === 1 ? 'ONLINE DELIVERY' : ['STATIONERY', 'TEA STALL', '', 'TAILORS', 'JEWELLERY'][i]}
             signBg={x === 1 ? '#13497a' : ['#6b2d8c', '#8c2d2d', '#444', '#2d8c6b', '#8c7a2d'][i]}
             awning={i % 2 ? ['#3d7a3a', '#f1e6cf'] : ['#2d5a8c', '#f1e6cf']}
             lit={lit}
