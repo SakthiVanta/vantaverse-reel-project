@@ -1,54 +1,24 @@
 // Motion graphics layers drawn over the 3D shots.
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing, Img, staticFile} from 'remotion';
-import {BRAND, LINES, captionWords} from '../script';
+import {BRAND, LINES} from '../script';
 
 export const FONT = '"Inter", "Noto Sans Tamil", system-ui, sans-serif';
 
 const pop = (frame: number, fps: number, delay = 0, damping = 12) => spring({frame: frame - delay, fps, config: {damping, mass: 0.6, stiffness: 160}});
 
-// ---------- Captions: Tamil, word by word, key word highlighted ----------
+// ---------- Captions: full Tamil sentence, shown whole (Sakthi quality bar) ----------
 export const Captions: React.FC<{absFrom: number}> = ({absFrom}) => {
-  const frame = useCurrentFrame() + absFrom; // absolute frame
-  const line = LINES.find((l) => frame >= l.from - 2 && frame < l.to + 6);
+  const frame = useCurrentFrame() + absFrom;
+  const line = LINES.find((l) => frame >= l.from - 2 && frame < l.to + 12);
   if (!line) return null;
-  const words = captionWords(line);
-  // Show the current group of up to 4 words.
-  const idx = Math.max(0, words.findIndex((w) => frame >= w.from && frame < w.to));
-  const cur = frame >= line.to ? words.length - 1 : idx;
-  const groupStart = Math.floor(cur / 4) * 4;
-  const group = words.slice(groupStart, groupStart + 4);
-  const groupFrame = frame - group[0].from;
-  const enter = interpolate(groupFrame, [0, 5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const fadeOut = interpolate(frame, [line.to, line.to + 6], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const enter = interpolate(frame - line.from, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fadeOut = interpolate(frame, [line.to + 4, line.to + 12], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const long = line.ta.length > 70;
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 360, opacity: fadeOut}}>
-      <div
-        style={{
-          fontFamily: FONT,
-          fontWeight: 800,
-          fontSize: 62,
-          lineHeight: 1.25,
-          color: 'white',
-          textAlign: 'center',
-          maxWidth: 900,
-          padding: '18px 34px',
-          borderRadius: 22,
-          background: 'rgba(10,12,18,0.72)',
-          backdropFilter: 'blur(6px)',
-          transform: `translateY(${(1 - enter) * 24}px) scale(${0.96 + enter * 0.04})`,
-          boxShadow: '0 18px 50px rgba(0,0,0,0.35)',
-        }}
-      >
-        {group.map((w, i) => {
-          const active = groupStart + i === cur && frame < line.to;
-          const shown = frame >= w.from - 1;
-          return (
-            <span key={i} style={{color: active ? BRAND.highlight : 'white', opacity: shown ? 1 : 0.25, marginRight: 14, display: 'inline-block', transform: active ? 'scale(1.06)' : 'none'}}>
-              {w.word}
-            </span>
-          );
-        })}
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 330, opacity: Math.min(enter, fadeOut)}}>
+      <div style={{fontFamily: FONT, fontWeight: 800, fontSize: long ? 50 : 58, lineHeight: 1.32, color: 'white', textAlign: 'center', maxWidth: 920, padding: '20px 36px', borderRadius: 24, background: 'rgba(10,12,18,0.78)', transform: `translateY(${(1 - enter) * 18}px)`, boxShadow: '0 18px 50px rgba(0,0,0,0.35)'}}>
+        {line.ta}
       </div>
     </AbsoluteFill>
   );
