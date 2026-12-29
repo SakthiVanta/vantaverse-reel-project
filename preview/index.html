@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantaverse reel preview</title>
+<meta name="claude:search" content="A live preview of a 40-second vertical Tamil story reel for Vantaverse, rendered in the browser from code. Press play to watch a 3D cartoon shop owner in Coimbatore lose WhatsApp orders and then get an AI agent. It looks like a phone-shaped video player on a dark stage, similar to an Instagram reel draft.">
+<link rel="stylesheet" href="main.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#07090f;color:#e8ecf6;font:16px/1.5 Inter,system-ui,sans-serif}
+main{min-height:100%;display:grid;place-items:center;gap:14px;padding:16px}
+#app{width:min(92vw,calc((100vh - 110px) * 0.5625));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+p{margin:0;max-width:560px;text-align:center;color:#aab3c8;font-size:14px}
+h1{margin:0;font-size:20px;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+<h1>Vantaverse reel, live preview</h1>
+<div id="app"><p id="wait" style="padding:40px">Loading the 3D scenes…</p></div>
+<p>Rendered live from code in your browser, so it may play slower than the final MP4. The Tamil voice is a synthetic draft; tap the speaker icon if it starts muted.</p>
+</main>
+<script>window.__VOICE_BASE__="voice/";</script>
+<script src="main.js"></script>
+</body>
+</html>

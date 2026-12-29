@@ -1,0 +1,36 @@
+{
+  "name": "vantaverse-reel",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render VantaverseReel out/vantaverse-reel.mp4",
+    "render:sheet": "remotion still SelvamCharacterSheet out/selvam-sheet.png",
+    "lipsync": "node scripts/lipsync.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "voice": "python3 scripts/analyze_voice.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/noto-sans-tamil": "^6.0.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.3",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/three": "^4.0.552",
+    "playwright": "^1.63.0",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.552",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/player": "^4.0.552",
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}
