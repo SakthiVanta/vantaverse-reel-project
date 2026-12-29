@@ -125,7 +125,7 @@ export const CounterPhone: React.FC<{position: [number, number, number]; glow: n
   const screen = useTextTexture(
     [
       {text: 'WhatsApp Business', size: 30, color: '#ffffff', weight: 800},
-      {text: glow > 0.6 ? 'Quote sent' : 'New message', size: 34, color: '#7fe3ff', weight: 700},
+      {text: glow > 0.6 ? 'பதில் அனுப்பியாச்சு' : 'புது மெசேஜ்', size: 34, color: '#7fe3ff', weight: 700},
     ],
     '#0b2a22',
     256,
