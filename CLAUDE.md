@@ -54,6 +54,8 @@ your step is done.
   middle beats move briskly. The CTA is bright and inviting. Never flat, never
   shouting.
 - Natural conversational Coimbatore Tamil. No robotic delivery.
+- TTS voice used so far: `avocado_v2:vdc_NOID59_ta_in_52f13e41` ("Bright Pencil",
+  female, Tamil), language `ta`, speed about 102; go faster only to fit a short scene.
 - One file per scene: `<name>/public/voice/line1.mp3`, `line2.mp3`, ...
   Each line is shorter than its scene (timings in `<name>/SCRIPT.md`).
 - Effects and music: one track `<name>/public/sfx.wav`, the length of the video,
