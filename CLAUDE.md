@@ -1,45 +1,72 @@
-# Vantaverse reels - standing instructions
+# Vantaverse Reels: production standard
 
-Read this before making or voicing any reel. It applies to Claude and to Muse.
-This repo is public: never commit private links, keys or customer data.
+Binding for every reel, for every contributor (Claude and Muse). Read it before
+writing a script, drawing a frame or generating audio.
 
-## Flow
+This repository is **public**. Never commit private links, credentials or customer data.
 
-1. Sakthi gives the idea (tracker row).
-2. Claude: script and code on branch `reel/<name>`, folder `<name>/`, then push.
-3. Muse: audio files into that folder on the same branch, then report the commit id.
-4. Claude: pull, render, commit the MP4 to `<name>/rendered/<name>.mp4`, push.
-5. Muse: QA, show Sakthi the video, cover and caption.
-6. Muse publishes only after Sakthi approves. Never publish without approval.
+| Document | Covers |
+|---|---|
+| this file | roles, defaults, delivery, quality checks |
+| [docs/STYLE.md](docs/STYLE.md) | characters, colour, layout, animation |
+| [kit/](kit/) | reusable code: cast, motion, sets, logo, sound |
+| [kit/sfx/README.md](kit/sfx/README.md) | sound effects |
 
-## Defaults for every reel
+## 1. Roles and flow
 
-- **Logo:** Vantaverse mark top right in every shot, large on the end card.
-  Use `brand/Brand.tsx`.
-- **Hook:** from frame 1, a big question on screen plus one impossible or curious
-  picture. A viewer with sound off must understand the problem.
-- **Story lines:** a short on-screen line for every beat, with a clear arc:
-  problem, loss, agent steps in, payoff. Numbers at the start must be answered at
-  the end (for example "3 booking. 0 aal." then "3 booking. 3 aal.").
-- **CTA:** "Comment <WORD>" small from frame 1, large on the end card.
-- The word "free" / "இலவசம்" never appears.
+| Step | Owner | Output |
+|---|---|---|
+| Idea | Sakthi | tracker row |
+| Script and video code | Claude | branch `reel/<name>`, folder `<name>/`, `SCRIPT.md`, caption, pinned comment |
+| Audio | Muse | files in `<name>/public/`, pushed to the same branch, commit id reported |
+| Render | Claude | `<name>/rendered/<name>.mp4`, pushed to the same branch |
+| QA | Muse | video, cover and caption shown to Sakthi |
+| Publish | Muse | **only after Sakthi approves** |
 
-## Design lock
+## 2. Defaults for every reel
 
-- Owner: marigold/yellow shirt, tea glass.
-- Ink-blue shadow: the real shadow (works, gets tired). Teal shadow: Vantaverse agent.
-- Palette: cream #FFF3D6, marigold #FFB703, coral #FF6B4A, ink #14213D, teal #00B8A9, white.
-- Pure 2D flat. No 3D, perspective or gradients. Long flat shadows.
+1. **Logo:** Vantaverse mark top right in every shot, large on the end card.
+2. **Hook:** from frame 1, a large question plus one impossible or curious picture.
+   It must be understood with the sound off.
+3. **Story:** one on-screen line per beat, in the order problem, loss, agent steps
+   in, payoff. Numbers raised at the start are answered at the end.
+4. **Call to action:** "Comment <WORD>" small from frame 1, large on the end card.
+5. **Banned words:** "free" and "இலவசம்".
 
-## Voice (Muse: follow this every time)
+## 3. Consistency and reuse
 
-- **Female voice only.** Crisp, clear, one and the same voice across all reels.
-- Natural Coimbatore conversational Tamil. No robotic delivery.
+- Start every reel by copying `kit/src/` into `<name>/src/`.
+- The owner, the two shadows and the customers come from `kit/src/`. Do not redraw
+  or restyle them. Add new poses as parameters of the existing rig.
+- Logo, hook, captions, CTA and end card come from `kit/src/ui.tsx`.
+- Reuse sets and effects before creating new ones. Anything new that another reel
+  could use goes back into `kit/` on `main`.
+
+## 4. Audio (Muse)
+
+- **Voice: a young woman, curious and energetic.** Female only, crisp and clear,
+  the same voice in every reel.
+- The hook line sounds curious, as if she has just noticed something odd. The
+  middle beats move briskly. The CTA is bright and inviting. Never flat, never
+  shouting.
+- Natural conversational Coimbatore Tamil. No robotic delivery.
 - One file per scene: `<name>/public/voice/line1.mp3`, `line2.mp3`, ...
-  Each line must be shorter than its scene (see `<name>/SCRIPT.md`).
-- Sound effects and music: one track, `<name>/public/sfx.wav`, as long as the video.
-- Push to git on the reel branch. Do not send only a zip.
+  Each line is shorter than its scene (timings in `<name>/SCRIPT.md`).
+- Effects and music: one track `<name>/public/sfx.wav`, the length of the video,
+  built from the library where possible. No copyrighted music.
+- Deliver through git on the reel branch, not as a zip alone.
 
-## Output
+## 5. Delivery specification
 
-30s, 1080x1920, 30fps, h264, crf 17.
+30 seconds, 1080x1920, 30 fps, H.264, CRF 17, AAC audio.
+
+## 6. Quality checks before publishing
+
+- [ ] Frame 1 shows the hook, the logo and the small CTA
+- [ ] Story has a clear beginning and payoff
+- [ ] Characters match the cast sheet (`kit/character-sheet.png`)
+- [ ] No text hidden by another element or by the Instagram interface
+- [ ] Voice is clear, female, curious and energetic, and each line finishes inside its scene
+- [ ] Effects line up with the action; voice is louder than the bed
+- [ ] No banned words
+- [ ] Sakthi has approved

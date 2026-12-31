@@ -38,4 +38,4 @@ If your GPU struggles, set `POST_ENABLED = false` in `src/three/Stage.tsx` to tu
 
 ## Reel instructions
 
-Standing rules for every reel (flow, logo, hook, story lines, voice): see [CLAUDE.md](CLAUDE.md).
+Production standard for every reel: [CLAUDE.md](CLAUDE.md), [docs/STYLE.md](docs/STYLE.md), shared code and sound in [kit/](kit/).
