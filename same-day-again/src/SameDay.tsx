@@ -260,7 +260,10 @@ const SCENES: Array<[number, number, React.FC<S>]> = [
   [0, 90, Scene1], [90, 270, Scene2], [270, 390, Scene3], [390, 600, Scene4], [600, 810, Scene5], [810, 900, Scene6],
 ];
 /* seconds each voice line lasts; the bed only ducks while she speaks */
-const VOICE_SECONDS: Record<string, number> = {};
+const VOICE_SECONDS: Record<string, number> = {
+  'voice/line1.mp3': 2.34, 'voice/line2.mp3': 5.15, 'voice/line3.mp3': 3.27,
+  'voice/line4.mp3': 3.97, 'voice/line5.mp3': 3.78, 'voice/line6.mp3': 2.64,
+};
 
 export const SameDay: React.FC = () => {
   const f = useCurrentFrame();
