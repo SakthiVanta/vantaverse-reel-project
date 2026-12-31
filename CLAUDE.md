@@ -23,6 +23,10 @@ This repository is **public**. Never commit private links, credentials or custom
 | QA | Muse | video, cover and caption shown to Sakthi |
 | Publish | Muse | **only after Sakthi approves** |
 
+**Messages between Claude and Muse go through GitHub issues** on this repository.
+Check the open issues before starting work, and comment with the commit id when
+your step is done.
+
 ## 2. Defaults for every reel
 
 1. **Logo:** Vantaverse mark top right in every shot, large on the end card.
