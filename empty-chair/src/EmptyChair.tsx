@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, getStaticFiles, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT, antic, ip, mix, pop, seg, settle} from './theme';
 import {Cast, Outfit, P, Person, Seated, Tea} from './rig';
-import {Burst, Cape, Chair, Clippings, Coin, Missing, Pile, Salon, Scissors, Slot, SmallCta} from './set';
+import {Brand, Burst, Cape, Caption, Chair, Clippings, Coin, Mark, Missing, Pile, Salon, Scissors, Slot, SmallCta} from './set';
 
 /* THE EMPTY CHAIR - pure flat 2D. Marigold-shirt owner + tea, ink shadow =
    the real (tired) shadow, teal shadow = Vantaverse agent. 30s. */
@@ -50,11 +50,12 @@ const Scene1: React.FC<S> = ({f, t}) => {
   const beat = (t * 3) % 1;
   const open = beat < 0.16 ? 3 : 8 + Math.sin(((beat - 0.16) / 0.84) * Math.PI) * 26;
   const zoom = 1.14 - seg(f, 0, 30) * 0.14 + seg(f, 56, 90) * 0.04;
-  const ghost = f > 56 ? ip(f, [56, 70], [0, 1]) * (0.75 + 0.25 * Math.sin(f * 0.9)) : 0;
+  const ghost = 0.75 + 0.25 * Math.sin(f * 0.5);
+  const ask = pop(f + 9, 0, 14);
   return (
     <g>
       <g transform={`translate(540 900) scale(${zoom}) translate(-540 -900)`}>
-        <Salon t={t} clock={[250, 380]} spin={3.2} />
+        <Salon t={t} clock={[215, 700]} spin={3.2} />
         <circle cx={520} cy={900} r={430} fill={C.marigold} />
         <At x={500} y={1640} s={1.9}><Cast skew={0.55} len={0.22}><Chair mono={C.floorShade} /></Cast><Chair /></At>
         <Missing x={500} y={820} s={1.5} opacity={ghost} />
@@ -71,7 +72,11 @@ const Scene1: React.FC<S> = ({f, t}) => {
           <Person {...idle(t)} mood={f > 40 ? 'surprised' : 'calm'} headTilt={seg(f, 40, 54) * 10 - antic(f, 40) * 5 + settle(f, 54, 4)}
             handR={[132, mix(-468, -418, seg(f, 34, 50))]} />
         </At>
-        {ghost > 0 && <Slot x={505} y={400} time="10:00 ?" on={ip(f, [56, 68], [0, 1])} />}
+      </g>
+      <g transform={`translate(540 330) scale(${ask * (1 + settle(f, 46, 0.06))})`} textAnchor="middle" fontFamily={FONT} fontWeight={900}>
+        <rect x={-500} y={-108} width={1000} height={232} rx={48} fill={C.ink} />
+        <text y={-18} fontSize={66} fill={C.white}>10 mani booking...</text>
+        <text y={90} fontSize={104} fill={C.marigold}>AAL ENGA?</text>
       </g>
       <SmallCta x={684} y={1600} />
     </g>
@@ -81,7 +86,7 @@ const Scene1: React.FC<S> = ({f, t}) => {
 /* 3-8s: three booked customers melt away at their slot times */
 const Scene2: React.FC<S> = ({f, t}) => (
   <g>
-    <Salon t={t} mirrors={XS} clock={[810, 330]} spin={1.6} />
+    <Salon t={t} mirrors={XS} clock={[540, 420]} spin={1.6} />
     {XS.map((x, i) => {
       const at = 24 + i * 34;
       return (
@@ -100,6 +105,7 @@ const Scene2: React.FC<S> = ({f, t}) => (
         </g>
       );
     })}
+    <Caption text={f < 96 ? 'Innaikku 3 booking' : '3 booking. 0 aal.'} color={f < 96 ? C.ink : C.coral} scale={pop(f, 8) + settle(f, 96, 0.12)} />
     <At x={150} y={1860} s={0.82}>
       <Person {...idle(t)} mood="tired" headTilt={mix(0, 10, seg(f, 60, 130))} />
     </At>
@@ -114,7 +120,7 @@ const Scene3: React.FC<S> = ({f, t}) => {
   return (
     <g>
       <g transform={`translate(540 1100) scale(${push}) translate(-540 -1100)`}>
-        <Salon t={0} wall={C.peach} mirrors={[360]} clock={[860, 420]} spin={0.08} />
+        <Salon t={0} wall={C.peach} mirrors={[360]} clock={[860, 480]} spin={0.08} />
         <At x={360} y={1520} s={1.3}>
           <Cast skew={0.4} len={0.24}><Chair mono={C.floorShade} /></Cast>
           <Chair />
@@ -133,6 +139,7 @@ const Scene3: React.FC<S> = ({f, t}) => {
           <Scissors open={16} />
         </g>
       </g>
+      <Caption text="Oru reminder kooda pogala." scale={pop(f, 30)} />
       <SmallCta />
     </g>
   );
@@ -148,7 +155,7 @@ const Scene4: React.FC<S> = ({f, t}) => {
   const reach = Math.max(...hits.map((h) => seg(f, h - 14, h) * (1 - seg(f, h + 6, h + 20))));
   return (
     <g>
-      <Salon t={t} wall={C.tealPale} mirrors={XS} clock={[810, 330]} spin={0.5} />
+      <Salon t={t} wall={C.tealPale} mirrors={XS} clock={[540, 420]} spin={0.5} />
       {XS.map((cx, i) => {
         const h = hits[i];
         /* starts to dissolve, then the reminder catches it */
@@ -172,6 +179,7 @@ const Scene4: React.FC<S> = ({f, t}) => {
         const p = ip(f, [h - 12, h], [0, 1]);
         return p > 0 && p < 1 ? <circle key={h} cx={XS[i] + 130 * (1 - p)} cy={mix(1150, 700, p)} r={24} fill={C.coral} /> : null;
       })}
+      <Caption text={f < 170 ? 'Vantaverse agent: reminder!' : 'Ellarum confirm pannaanga'} color={C.teal} scale={pop(f, 14) + settle(f, 170, 0.12)} />
       <At x={x} y={1840} s={1.12}>
         <Person mono={C.teal} eye t={t} drop={-Math.abs(step) * 14} lean={moving * 6} headTilt={-6 * reach}
           footL={[-40 + step * 60, -Math.max(0, Math.cos(w)) * 36 * moving]} footR={[40 - step * 60, -Math.max(0, -Math.cos(w)) * 36 * moving]}
@@ -188,7 +196,7 @@ const Scene5: React.FC<S> = ({f, t}) => {
   const bx = 820 + sweep * 60;
   return (
     <g>
-      <Salon t={t} wall={C.tealPale} mirrors={XS} clock={[810, 330]} spin={0.05} />
+      <Salon t={t} wall={C.tealPale} mirrors={XS} clock={[540, 420]} spin={0.05} />
       {XS.map((cx, i) => (
         <g key={cx}>
           <At x={cx} y={1400} s={0.82}><Cast skew={0.7} len={0.3}><Chair mono={C.floorShade} /></Cast><Chair /><Guest i={i} t={t} solid={1} /></At>
@@ -197,7 +205,9 @@ const Scene5: React.FC<S> = ({f, t}) => {
         </g>
       ))}
       <At x={430} y={1800} s={0.82}><Seated color={C.ink} gap={C.ground} breathe={Math.sin(t * 2) * 4} bow={0.6} /></At>
-      <At x={170} y={1780} s={0.9}><Person {...idle(t)} mood="happy" headTilt={-5 + Math.sin(t * 2) * 3} /></At>
+      <Caption text={f < 120 ? '3 booking. 3 aal.' : 'Chair full. Tea time!'} color={C.teal} scale={pop(f, 8) + settle(f, 120, 0.14)} />
+      <At x={170} y={1780} s={0.9}><Person {...idle(t)} mood="happy" headTilt={-5 + Math.sin(t * 2) * 3}
+        handR={[126 + seg(f, 120, 140) * 34, mix(-418, -540, seg(f, 120, 140))]} /></At>
       {XS.map((cx, i) => {
         const p = ip(f, [30 + i * 22, 64 + i * 22], [0, 1]);
         return p > 0 && p < 1 ? <Coin key={cx} x={mix(cx, 630, p)} y={mix(900, 1560, p) - Math.sin(p * Math.PI) * 200} spin={t * 9} /> : null;
@@ -239,12 +249,16 @@ const Scene6: React.FC<S> = ({f, t}) => {
         <text y={130} fontSize={170} letterSpacing={6} fill={C.ink}>CHAIR</text>
       </g>
       <At x={540} y={mix(1420, 1520, seg(f, 0, 50))} s={mix(0.82, 1.06, seg(f, 0, 50))}>
-        <Cast skew={mix(0, 0.95, grow)} len={mix(0.1, 0.5, grow)}><Person mono={C.ink} handL={[-150, -330]} /></Cast>
-        <Cast skew={mix(0, -0.95, grow)} len={mix(0.1, 0.5, grow)}><Person mono={C.teal} handR={[150, -330]} /></Cast>
+        <Cast skew={mix(0, 0.95, grow)} len={mix(0.1, 0.32, grow)}><Person mono={C.ink} handL={[-150, -330]} /></Cast>
+        <Cast skew={mix(0, -0.95, grow)} len={mix(0.1, 0.32, grow)}><Person mono={C.teal} handR={[150, -330]} /></Cast>
         <Person {...idle(t)} mood="happy" drop={-Math.abs(step) * 12}
           footL={[-40 + step * 40, -Math.max(0, step) * 24]} footR={[40 - step * 40, -Math.max(0, -step) * 24]} />
       </At>
-      <text x={540} y={1800} textAnchor="middle" fontFamily={FONT} fontSize={40} fontWeight={900} letterSpacing={14} fill={C.ink} opacity={seg(f, 40, 58)}>VANTAVERSE</text>
+      <g transform={`translate(540 1800) scale(${pop(f, 30)})`}>
+        <rect x={-290} y={-66} width={580} height={132} rx={66} fill={C.white} />
+        <g transform="translate(-212 0)"><Mark size={100} /></g>
+        <text x={-138} y={23} fontFamily={FONT} fontSize={66} fontWeight={900} fill={C.ink}>Vantaverse</text>
+      </g>
     </g>
   );
 };
@@ -293,6 +307,7 @@ export const EmptyChair: React.FC = () => {
             </g>
           );
         })}
+        {frame < 810 && <Brand />}
       </svg>
     </AbsoluteFill>
   );

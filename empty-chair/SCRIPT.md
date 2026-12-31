@@ -28,3 +28,10 @@ Missing files are skipped, so either can be used alone. The voice ducks the bed.
 ## Render
 
 `npm install` then `npm run render` (font download needs internet).
+
+## On-screen story lines
+
+0s "10 mani booking... AAL ENGA?" · 3s "Innaikku 3 booking" · 6.2s "3 booking. 0 aal." ·
+9s "Oru reminder kooda pogala." · 12.5s "Vantaverse agent: reminder!" ·
+17.7s "Ellarum confirm pannaanga" · 20s "3 booking. 3 aal." · 24s "Chair full. Tea time!" ·
+27s end card. The Vantaverse mark stays top right until the end card.

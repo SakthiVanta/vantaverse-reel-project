@@ -124,3 +124,29 @@ export const Missing: React.FC<{x: number; y: number; s?: number; opacity: numbe
     <path d="M-128 130 Q-120 6 0 6 Q120 6 128 130" />
   </g>
 );
+
+/* Vantaverse mark (from the site favicon), drawn flat: two bars forming a V, pin at the foot */
+export const Mark: React.FC<{size: number}> = ({size}) => (
+  <g transform={`scale(${size / 400})`}>
+    <rect x={-200} y={-200} width={400} height={400} rx={96} fill={C.ink} />
+    <path d="M-110 -112 L-3 112" stroke="#C9CDD8" strokeWidth={90} strokeLinecap="round" />
+    <path d="M103 -112 L-3 112" stroke={C.white} strokeWidth={90} strokeLinecap="round" />
+    <circle cx={-3} cy={122} r={12} fill={C.ink} />
+  </g>
+);
+
+export const Brand: React.FC = () => (
+  <g transform="translate(714 120)">
+    <rect width={310} height={78} rx={39} fill={C.white} />
+    <g transform="translate(40 39)"><Mark size={60} /></g>
+    <text x={80} y={51} fontFamily={FONT} fontSize={34} fontWeight={800} fill={C.ink}>Vantaverse</text>
+  </g>
+);
+
+/* story line pill; `pop` scales it in */
+export const Caption: React.FC<{text: string; scale: number; color?: string; y?: number}> = ({text, scale, color = C.ink, y = 266}) => (
+  <g transform={`translate(540 ${y}) scale(${Math.max(0, scale)})`} fontFamily={FONT}>
+    <rect x={-470} y={-52} width={940} height={104} rx={52} fill={color} />
+    <text y={19} textAnchor="middle" fontSize={54} fontWeight={800} fill={C.white}>{text}</text>
+  </g>
+);
