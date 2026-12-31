@@ -55,8 +55,7 @@ const Scene1: React.FC<S> = ({f, t}) => {
   return (
     <g>
       <g transform={`translate(540 900) scale(${zoom}) translate(-540 -900)`}>
-        <Salon t={t} clock={[215, 700]} spin={3.2} />
-        <circle cx={520} cy={900} r={430} fill={C.marigold} />
+        <Salon t={t} clock={[205, 590]} spin={3.2} spot />
         <At x={500} y={1640} s={1.9}><Cast skew={0.55} len={0.22}><Chair mono={C.floorShade} /></Cast><Chair /></At>
         <Missing x={500} y={820} s={1.5} opacity={ghost} />
         <At x={862} y={1660} s={1.7}>

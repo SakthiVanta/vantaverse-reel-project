@@ -1,8 +1,8 @@
 import React from 'react';
 import {C, FONT} from './theme';
 
-export const Salon: React.FC<{t: number; wall?: string; mirrors?: number[]; clock?: [number, number]; spin?: number}> =
-({t, wall = C.cream, mirrors = [], clock, spin = 0}) => (
+export const Salon: React.FC<{t: number; wall?: string; mirrors?: number[]; clock?: [number, number]; spin?: number; spot?: boolean}> =
+({t, wall = C.cream, mirrors = [], clock, spin = 0, spot = false}) => (
   <g>
     <rect width={1080} height={1920} fill={wall} />
     {mirrors.map((x) => (
@@ -17,6 +17,7 @@ export const Salon: React.FC<{t: number; wall?: string; mirrors?: number[]; cloc
     {[C.coral, C.teal, C.marigold, C.ink].map((col, i) => (
       <g key={i}><rect x={62 + i * 56} y={520 - 62 - (i % 2) * 18} width={36} height={62 + (i % 2) * 18} rx={12} fill={col} /><rect x={72 + i * 56} y={520 - 78 - (i % 2) * 18} width={16} height={18} rx={4} fill={C.ink} /></g>
     ))}
+    {spot && <circle cx={520} cy={900} r={430} fill={C.marigold} />}
     {clock && (
       <g transform={`translate(${clock[0]} ${clock[1]})`}>
         <circle r={104} fill={C.coral} /><circle r={84} fill={C.white} />
