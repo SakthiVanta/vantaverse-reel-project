@@ -3,7 +3,7 @@
 30s, 1080x1920, 30fps. Any business with repeat enquiries. CTA: Comment LOOP.
 Problem: the same 5 questions 30-50 times a day; 2-3 hours lost.
 
-**Status: waiting for Sakthi to approve `storyboard/`. Muse: do not dub yet.**
+**Status: storyboard approved by Sakthi. Full animation built; waiting for audio (issue #2).**
 
 | Time | Picture | On screen | Voice (young woman, curious, energetic) | Sound |
 |---|---|---|---|---|

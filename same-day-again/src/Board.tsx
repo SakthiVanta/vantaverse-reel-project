@@ -12,7 +12,7 @@ export const REGULARS: Outfit[] = [
   {kind: 'saree', top: C.teal, topShade: '#079B8F', bottom: C.tealSoft, skin: '#A9683F', hair: '#B9BECB', bun: true},
   {kind: 'shirt', top: C.white, topShade: '#D9DCE4', bottom: C.coral, skin: '#B97B4E', hair: C.hair},
 ];
-const ASKS = ['Rate?', 'Timing?', 'Location?', 'Stock?', 'Offer?'];
+export const ASKS = ['Rate?', 'Timing?', 'Location?', 'Stock?', 'Offer?'];
 
 const Cust: React.FC<{i: number; x: number; y: number; s: number}> = ({i, x, y, s}) => (
   <At x={x} y={y} s={s}>

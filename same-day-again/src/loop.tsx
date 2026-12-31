@@ -18,8 +18,8 @@ export const FilmStrip: React.FC<{level: number; children: React.ReactNode}> = (
     <g>
       <rect width={1080} height={1920} fill={C.ink} />
       {Array.from({length: 22}).map((_, i) => [8, 1080 - 30].map((px) => <rect key={`${px}-${i}`} x={px} y={30 + i * 88} width={22} height={38} rx={6} fill={C.cream} />))}
-      <clipPath id={`film${level}`}><rect x={x} y={y} width={w} height={h} rx={36} /></clipPath>
-      <g clipPath={`url(#film${level})`}>
+      <clipPath id={`film${Math.round(level * 100)}`}><rect x={x} y={y} width={w} height={h} rx={36} /></clipPath>
+      <g clipPath={`url(#film${Math.round(level * 100)})`}>
         <g transform={`translate(${x} ${y}) scale(${w / 1080} ${h / 1920})`}>{children}</g>
       </g>
     </g>
