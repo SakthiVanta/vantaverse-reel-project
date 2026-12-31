@@ -35,3 +35,7 @@ To use a better voice (your own recording, a voice artist or a paid TTS):
 - `src/Shots.tsx`: the 12 shots and their camera moves.
 
 If your GPU struggles, set `POST_ENABLED = false` in `src/three/Stage.tsx` to turn off depth of field and bloom.
+
+## Reel instructions
+
+Standing rules for every reel (flow, logo, hook, story lines, voice): see [CLAUDE.md](CLAUDE.md).
