@@ -258,6 +258,10 @@ const SHOTS: Array<{start: number; end: number; Scene: React.FC<S>; wipe: string
   {start: 810, end: 900, Scene: Scene6, wipe: C.coral, at: [540, 1100]},
 ];
 const WIPE = 18, R = 2300;
+const VOICE_SECONDS: Record<string, number> = {
+  'voice/line1.mp3': 2.61, 'voice/line2.mp3': 3.62, 'voice/line3.mp3': 1.49,
+  'voice/line4.mp3': 4.75, 'voice/line5.mp3': 3.71, 'voice/line6.mp3': 2.49,
+};
 
 /* optional audio from Muse: public/sfx.(wav|mp3) and public/voice/line1..6.mp3 */
 export const EmptyChair: React.FC = () => {
@@ -266,7 +270,11 @@ export const EmptyChair: React.FC = () => {
   const have = new Set(getStaticFiles().map((x) => x.name.replace(/\\/g, '/')));
   const sfx = ['sfx.wav', 'sfx.mp3'].find((n) => have.has(n));
   const voices = SHOTS.map((shot, i) => ({...shot, src: `voice/line${i + 1}.mp3`})).filter((v) => have.has(v.src));
-  const bed = (f: number) => voices.reduce((v, {start, end}) => Math.min(v, ip(f, [start, start + 8, end - 8, end], [1, 0.3, 0.3, 1])), 1);
+  /* duck only while a line is speaking, so bells and coins stay audible */
+  const bed = (f: number) => voices.reduce((v, {start, src}) => {
+    const a = start + 4, b = a + Math.ceil((VOICE_SECONDS[src] ?? 3) * 30);
+    return Math.min(v, ip(f, [a - 5, a, b, b + 8], [1, 0.4, 0.4, 1]));
+  }, 1);
   return (
     <AbsoluteFill style={{backgroundColor: C.cream}}>
       {sfx && <Audio src={staticFile(sfx)} volume={bed} />}
