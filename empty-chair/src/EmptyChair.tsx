@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, getStaticFiles, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT, antic, ip, mix, pop, seg, settle} from './theme';
 import {Cast, Outfit, P, Person, Seated, Tea} from './rig';
-import {Cape, Chair, Clippings, Pile, Salon, Scissors, Slot, SmallCta} from './set';
+import {Burst, Cape, Chair, Clippings, Coin, Missing, Pile, Salon, Scissors, Slot, SmallCta} from './set';
 
 /* THE EMPTY CHAIR - pure flat 2D. Marigold-shirt owner + tea, ink shadow =
    the real (tired) shadow, teal shadow = Vantaverse agent. 30s. */
@@ -45,26 +45,38 @@ const Guest: React.FC<{i: number; t: number; melt?: number; solid?: number}> = (
   </g>
 );
 
-/* 0-3s hook: ink shadow cuts hair above an empty chair while the owner sips tea */
-const Scene1: React.FC<S> = ({f, t}) => (
-  <g>
-    <Salon t={t} mirrors={[560]} clock={[880, 380]} spin={2.4} />
-    <At x={560} y={1450} s={1.25}><Cast skew={0.4} len={0.3}><Chair mono={C.floorShade} /></Cast><Chair /></At>
-    <Clippings x={590} y={820} floor={1440} t={t} />
-    <Pile x={600} y={1466} />
-    <At x={880} y={1460} s={1.15}>
-      <Person mono={C.ink} eye t={t} lean={-7 + Math.sin(t * 11) * 2} headTilt={-12 + Math.sin(t * 9) * 4} drop={Math.abs(Math.sin(t * 9)) * 8}
-        handL={[-214 + Math.sin(t * 13) * 14, -522 + Math.cos(t * 10) * 16]} bendL={1}
-        handR={[-96, -470 + Math.sin(t * 15) * 26]} bendR={-1} holdL={<Scissors open={snip(t)} />} />
-    </At>
-    <At x={190} y={1500} s={1.02}>
-      <Cast skew={0.6} len={0.14}><Person mono={C.floorShade} /></Cast>
-      <Person {...idle(t)} mood={f > 56 ? 'surprised' : 'calm'} headTilt={seg(f, 56, 70) * 8 - antic(f, 56) * 4 + settle(f, 70, 3)}
-        handR={[126, mix(-470, -418, seg(f, 46, 62))]} />
-    </At>
-    <SmallCta y={1600} />
-  </g>
-);
+/* 0-3s hook: tight shot. Ink shadow snips thin air over a huge empty chair */
+const Scene1: React.FC<S> = ({f, t}) => {
+  const beat = (t * 3) % 1;
+  const open = beat < 0.16 ? 3 : 8 + Math.sin(((beat - 0.16) / 0.84) * Math.PI) * 26;
+  const zoom = 1.14 - seg(f, 0, 30) * 0.14 + seg(f, 56, 90) * 0.04;
+  const ghost = f > 56 ? ip(f, [56, 70], [0, 1]) * (0.75 + 0.25 * Math.sin(f * 0.9)) : 0;
+  return (
+    <g>
+      <g transform={`translate(540 900) scale(${zoom}) translate(-540 -900)`}>
+        <Salon t={t} clock={[250, 380]} spin={3.2} />
+        <circle cx={520} cy={900} r={430} fill={C.marigold} />
+        <At x={500} y={1640} s={1.9}><Cast skew={0.55} len={0.22}><Chair mono={C.floorShade} /></Cast><Chair /></At>
+        <Missing x={500} y={820} s={1.5} opacity={ghost} />
+        <At x={862} y={1660} s={1.7}>
+          <Person mono={C.ink} eye t={t} lean={-5 + Math.sin(t * 12) * 1.6} headTilt={-12 + Math.sin(t * 9) * 3} drop={Math.abs(Math.sin(t * 9)) * 6}
+            handL={[-164 + Math.sin(t * 14) * 9, -604 + Math.cos(t * 11) * 10]} bendL={1}
+            handR={[-92, -452 + Math.sin(t * 17) * 24]} bendR={-1} />
+        </At>
+        <g transform="translate(560 628) scale(1.9)"><Scissors open={open} /></g>
+        <Burst x={470} y={618} p={beat} s={1.15} color={C.ink} />
+        <Clippings x={470} y={650} floor={1620} t={t} n={34} />
+        <Pile x={500} y={1662} s={1.6} />
+        <At x={180} y={2010} s={1.42}>
+          <Person {...idle(t)} mood={f > 40 ? 'surprised' : 'calm'} headTilt={seg(f, 40, 54) * 10 - antic(f, 40) * 5 + settle(f, 54, 4)}
+            handR={[132, mix(-468, -418, seg(f, 34, 50))]} />
+        </At>
+        {ghost > 0 && <Slot x={505} y={400} time="10:00 ?" on={ip(f, [56, 68], [0, 1])} />}
+      </g>
+      <SmallCta x={684} y={1600} />
+    </g>
+  );
+};
 
 /* 3-8s: three booked customers melt away at their slot times */
 const Scene2: React.FC<S> = ({f, t}) => (
@@ -74,8 +86,17 @@ const Scene2: React.FC<S> = ({f, t}) => (
       const at = 24 + i * 34;
       return (
         <g key={x}>
-          <At x={x} y={1400} s={0.82}><Chair /><Guest i={i} t={t} melt={seg(f, at + 10, at + 46)} /></At>
+          <At x={x} y={1400} s={0.82}><Cast skew={0.7} len={0.3}><Chair mono={C.floorShade} /></Cast><Chair /><Guest i={i} t={t} melt={seg(f, at + 10, at + 46)} /></At>
           <Slot x={x} y={560} time={TIMES[i]} on={ip(f, [at, at + 12], [0, 1])} />
+          {[0, 1, 2, 3, 4].map((k) => {
+            const p = ip(f, [at + 14 + k * 4, at + 40 + k * 4], [0, 1]);
+            return p > 0 && p < 1 ? <circle key={k} cx={x + (k - 2) * 46} cy={1200 + p * p * 200} r={14 * (1 - p * 0.5)} fill={SHADE} /> : null;
+          })}
+          {f > at + 30 && f < at + 72 && (
+            <g opacity={1 - ip(f, [at + 56, at + 72], [0, 1])}>
+              <Coin x={x + seg(f, at + 30, at + 72) * 40} y={1000 - seg(f, at + 30, at + 72) * 250} s={pop(f, at + 30) * 1.15} spin={t * 9} />
+            </g>
+          )}
         </g>
       );
     })}
@@ -108,6 +129,9 @@ const Scene3: React.FC<S> = ({f, t}) => {
           <Person {...idle(t)} mood={look > 0.6 ? 'tired' : 'surprised'} headTilt={-13 * look + antic(f, 46) * 6 + settle(f, 70, -4)} />
         </At>
         <Pile x={560} y={1600} />
+        <g transform={`translate(${mix(470, 610, seg(f, 24, 44))} ${mix(1180, 1610, ip(f, [24, 42], [0, 1]) ** 2) - Math.abs(settle(f, 42, 60))}) rotate(${seg(f, 24, 46) * 220}) scale(1.1)`}>
+          <Scissors open={16} />
+        </g>
       </g>
       <SmallCta />
     </g>
@@ -132,7 +156,7 @@ const Scene4: React.FC<S> = ({f, t}) => {
         const dot = pop(f, h + 8);
         return (
           <g key={cx}>
-            <At x={cx} y={1400} s={0.82}><Chair /><Guest i={i} t={t} melt={melt} solid={seg(f, h, h + 18)} /></At>
+            <At x={cx} y={1400} s={0.82}><Cast skew={0.7} len={0.3}><Chair mono={C.floorShade} /></Cast><Chair /><Guest i={i} t={t} melt={melt} solid={seg(f, h, h + 18)} /></At>
             <Slot x={cx} y={560} time={TIMES[i]} on={ip(f, [h - 30, h - 18], [0, 1])} booked={f >= h} />
             {f >= h && f < h + 30 && <circle cx={cx} cy={780} r={30 + (f - h) * 5} fill="none" stroke={C.coral} strokeWidth={10} opacity={1 - (f - h) / 30} />}
             <g transform={`translate(${cx} 660) scale(${Math.max(0, dot)})`}><circle r={28} fill={C.coral} /><circle r={10} fill={C.white} /></g>
@@ -144,7 +168,11 @@ const Scene4: React.FC<S> = ({f, t}) => {
           </g>
         );
       })}
-      <At x={x} y={1800} s={1.0}>
+      {hits.map((h, i) => {
+        const p = ip(f, [h - 12, h], [0, 1]);
+        return p > 0 && p < 1 ? <circle key={h} cx={XS[i] + 130 * (1 - p)} cy={mix(1150, 700, p)} r={24} fill={C.coral} /> : null;
+      })}
+      <At x={x} y={1840} s={1.12}>
         <Person mono={C.teal} eye t={t} drop={-Math.abs(step) * 14} lean={moving * 6} headTilt={-6 * reach}
           footL={[-40 + step * 60, -Math.max(0, Math.cos(w)) * 36 * moving]} footR={[40 - step * 60, -Math.max(0, -Math.cos(w)) * 36 * moving]}
           handL={[-106 + step * 50, -256]} handR={[mix(106 - step * 50, 120, reach), mix(-256, -640, reach)]} bendR={reach > 0.4 ? 1 : -1} />
@@ -163,13 +191,22 @@ const Scene5: React.FC<S> = ({f, t}) => {
       <Salon t={t} wall={C.tealPale} mirrors={XS} clock={[810, 330]} spin={0.05} />
       {XS.map((cx, i) => (
         <g key={cx}>
-          <At x={cx} y={1400} s={0.82}><Chair /><Guest i={i} t={t} solid={1} /></At>
+          <At x={cx} y={1400} s={0.82}><Cast skew={0.7} len={0.3}><Chair mono={C.floorShade} /></Cast><Chair /><Guest i={i} t={t} solid={1} /></At>
           <g transform={`translate(${cx} 660)`}><circle r={28} fill={C.coral} /><circle r={10} fill={C.white} /></g>
           <Slot x={cx} y={560} time={TIMES[i]} on={1} booked />
         </g>
       ))}
       <At x={430} y={1800} s={0.82}><Seated color={C.ink} gap={C.ground} breathe={Math.sin(t * 2) * 4} bow={0.6} /></At>
       <At x={170} y={1780} s={0.9}><Person {...idle(t)} mood="happy" headTilt={-5 + Math.sin(t * 2) * 3} /></At>
+      {XS.map((cx, i) => {
+        const p = ip(f, [30 + i * 22, 64 + i * 22], [0, 1]);
+        return p > 0 && p < 1 ? <Coin key={cx} x={mix(cx, 630, p)} y={mix(900, 1560, p) - Math.sin(p * Math.PI) * 200} spin={t * 9} /> : null;
+      })}
+      <g transform={`translate(630 1600) scale(${1 + Math.max(0, settle(f, 64, 0.14)) + Math.max(0, settle(f, 86, 0.14)) + Math.max(0, settle(f, 108, 0.14))})`}>
+        <rect x={-62} y={-30} width={124} height={120} rx={22} fill={C.teal} />
+        <rect x={-74} y={-48} width={148} height={32} rx={12} fill={C.ink} />
+        <text y={52} textAnchor="middle" fontSize={56} fontWeight={900} fontFamily={FONT} fill={C.white}>₹</text>
+      </g>
       <Pile x={bx - 140 - sweep * 20} y={1790} />
       <At x={900} y={1780} s={0.92}>
         <Person mono={C.teal} eye t={t} lean={-8 + sweep * 5} headTilt={-8 + sweep * 4} drop={Math.abs(sweep) * 8}

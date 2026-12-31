@@ -95,10 +95,32 @@ export const Slot: React.FC<{x: number; y: number; time: string; on: number; boo
   </g>
 );
 
-export const SmallCta: React.FC<{y?: number}> = ({y = 120}) => (
-  <g transform={`translate(56 ${y})`} fontFamily={FONT}>
+export const SmallCta: React.FC<{x?: number; y?: number}> = ({x = 56, y = 120}) => (
+  <g transform={`translate(${x} ${y})`} fontFamily={FONT}>
     <rect width={340} height={78} rx={39} fill={C.white} />
     <text x={28} y={50} fontSize={29} fontWeight={600} fill={C.ink}>Comment</text>
     <text x={192} y={50} fontSize={29} fontWeight={900} fill={C.coral}>CHAIR</text>
+  </g>
+);
+
+/* visual sound: short strokes bursting on every snip */
+export const Burst: React.FC<{x: number; y: number; p: number; s?: number; color?: string}> = ({x, y, p, s = 1, color = C.coral}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} stroke={color} strokeWidth={13} strokeLinecap="round" opacity={1 - p}>
+    {[-150, -115, -80, -45, -10].map((a) => <path key={a} d={`M${62 + p * 46} 0 L${96 + p * 70} 0`} transform={`rotate(${a})`} />)}
+  </g>
+);
+
+export const Coin: React.FC<{x: number; y: number; s?: number; spin?: number}> = ({x, y, s = 1, spin = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s * (0.55 + 0.45 * Math.abs(Math.cos(spin)))} ${s})`}>
+    <circle r={40} fill={C.marigold} stroke={C.amber} strokeWidth={9} />
+    <text y={16} textAnchor="middle" fontSize={46} fontWeight={900} fontFamily={FONT} fill={C.ink}>₹</text>
+  </g>
+);
+
+/* dashed outline of the customer who never came */
+export const Missing: React.FC<{x: number; y: number; s?: number; opacity: number}> = ({x, y, s = 1, opacity}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={opacity} fill="none" stroke={C.white} strokeWidth={14} strokeDasharray="26 22" strokeLinecap="round">
+    <circle cx={0} cy={-70} r={70} />
+    <path d="M-128 130 Q-120 6 0 6 Q120 6 128 130" />
   </g>
 );
