@@ -272,8 +272,8 @@ const SHOTS: Array<{start: number; end: number; Scene: React.FC<S>; wipe: string
 ];
 const WIPE = 18, R = 2300;
 const VOICE_SECONDS: Record<string, number> = {
-  'voice/line1.mp3': 2.61, 'voice/line2.mp3': 3.62, 'voice/line3.mp3': 1.49,
-  'voice/line4.mp3': 4.75, 'voice/line5.mp3': 3.71, 'voice/line6.mp3': 2.49,
+  'voice/line1.mp3': 2.71, 'voice/line2.mp3': 3.46, 'voice/line3.mp3': 1.35,
+  'voice/line4.mp3': 4.25, 'voice/line5.mp3': 3.15, 'voice/line6.mp3': 2.58,
 };
 
 /* optional audio from Muse: public/sfx.(wav|mp3) and public/voice/line1..6.mp3 */
