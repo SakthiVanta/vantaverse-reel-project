@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
-import {C, FONT, ip, mix, pop, seg} from './theme';
-import {Cast, OWNER, Outfit, P, Person, Phone, Tea} from './rig';
+import {AbsoluteFill, Audio, Sequence, getStaticFiles, staticFile, useCurrentFrame} from 'remotion';
+import {C, FONT, antic, ip, mix, pop, seg, settle} from './theme';
+import {Cast, OWNER, Outfit, P, Person, Phone, Seated, Tea} from './rig';
 import {Bg, Card, Rings, Shop, SmallCta, Sparkles} from './set';
 
 /* ONE MAN. TWO SHADOWS - pure flat 2D. Design lock: marigold-shirt owner + tea
@@ -78,7 +78,7 @@ const Scene1: React.FC<S> = ({f, t}) => {
       <Bg t={t} horizon={1180} sunX={920} sunY={520} />
       <TypingShadow t={t} />
       <At x={420} y={1185} s={1.08}>
-        <Person {...ownerIdle(0)} t={t} drop={0} blink={f > 92 && f < 98 ? 1 : 0} mood={f > 92 ? 'surprised' : 'calm'} headTilt={seg(f, 88, 104) * 7} />
+        <Person {...ownerIdle(0)} t={t} drop={0} blink={f > 92 && f < 98 ? 1 : 0} mood={f > 92 ? 'surprised' : 'calm'} headTilt={seg(f, 92, 104) * 7 - antic(f, 92) * 4 + settle(f, 104, 3)} />
       </At>
       <Rings x={760} y={1572} t={t} />
       {[0, 1, 2].map((i) => {
@@ -99,7 +99,7 @@ const Scene1: React.FC<S> = ({f, t}) => {
 /* 2. Rush: queue piles up, ink shadow runs with parcels, owner drains */
 const Scene2: React.FC<S> = ({f, t}) => {
   const w = t * Math.PI * 3.4, step = Math.sin(w);
-  const x = mix(1240, 760, seg(f, 0, 46)) + Math.sin(f / 24) * 90 * seg(f, 46, 70);
+  const x = mix(1240, 760, seg(f, 0, 46)) + Math.sin(f / 24) * 90 * seg(f, 46, 70) + settle(f, 46, -40);
   return (
     <g>
       <Bg t={t} horizon={1180} sunX={160} sunY={380} />
@@ -140,12 +140,12 @@ const Scene3: React.FC<S> = ({f, t}) => {
         <Bg t={t * 0.2} wall={C.peach} floor="#FFD59E" town={['#FFCFA3', '#FFC9AE', '#F5B98A']} horizon={1420} sunX={540} sunY={420} />
         <At x={790} y={1520} s={1.28}>
           <Cast skew={0.6} len={0.3}><Person mono="#F2B873" /></Cast>
-          <Person t={t} mood={f > 66 ? 'surprised' : 'tired'} headTilt={-11 * look} handR={TEA_HAND} bendR={1} holdR={<Tea t={t * 0.3} />} blink={blinkAt(t)} />
+          <Person t={t} mood={f > 66 ? 'surprised' : 'tired'} headTilt={-11 * look + antic(f, 30) * 6 + settle(f, 58, -4)} handR={TEA_HAND} bendR={1} holdR={<Tea t={t * 0.3} />} blink={blinkAt(t)} />
         </At>
         <At x={270} y={1520} s={1.28}>
           <Cast skew={-0.6} len={0.3}><Person mono="#F2B873" /></Cast>
           <Person mono={C.ink} eye={look > 0.35} drop={14 * look + Math.sin(t * 4) * 4 * (1 - look)}
-            headTilt={15 * look} handL={[-92, -250]} handR={[92, -250]} lean={4 * look} />
+            headTilt={15 * look - antic(f, 28) * 8 + settle(f, 58, 5)} handL={[-92, -250]} handR={[92, -250]} lean={4 * look} />
         </At>
         {[0, 1, 2].map((i) => <circle key={i} cx={474 + i * 66} cy={640} r={19 * pop(f, 54 + i * 14)} fill={C.ink} />)}
       </g>
@@ -156,69 +156,80 @@ const Scene3: React.FC<S> = ({f, t}) => {
 
 /* 4. Split: ink shadow sits to rest, teal shadow steps out and takes over */
 const Scene4: React.FC<S> = ({f, t}) => {
-  const sit = seg(f, 6, 34);
-  const out = seg(f, 28, 70);
-  const up = seg(f, 66, 90) * (1 - seg(f, 100, 118));
-  const walk = seg(f, 112, 172);
+  const seated = f >= 20;
+  const squash = antic(f, 20, 14) * 0.12 + settle(f, 20, 0.09);
+  const out = seg(f, 40, 76);
+  const up = seg(f, 74, 92) * (1 - seg(f, 102, 118));
+  const walk = seg(f, 118, 172);
   const moving = walk > 0 && walk < 1 ? 1 : 0;
   const w = t * Math.PI * 3.4, step = Math.sin(w) * moving;
   return (
     <g>
       <Bg t={t} wall={C.tealPale} town={['#BCE8DF', '#C9EDE4', '#8FD6CB']} horizon={1180} sunX={170} sunY={380} />
       <Shop x={470} y={580} t={t} cool />
-      <At x={662} y={1490} s={0.96}>
+      <At x={690} y={1480} s={0.96}>
         <Cast skew={0.6} len={0.3}><Person mono={C.floorShade} /></Cast>
-        <Person {...ownerIdle(t)} mood={out > 0.3 && walk < 0.9 ? 'surprised' : 'happy'} headTilt={mix(-8, 6, walk)} />
+        <Person {...ownerIdle(t)} mood={out > 0.3 && walk < 0.9 ? 'surprised' : 'happy'} headTilt={mix(-8, 6, walk) + settle(f, 44, -6)} />
       </At>
-      <At x={250} y={1640} s={1.1}>
-        <Person mono={C.ink} sit={sit > 0.5} drop={sit > 0.5 ? (1 - sit) * -90 : sit * 90}
-          headTilt={10 * sit + Math.sin(t * 2) * 3} handL={[-104, mix(-268, -96, sit)]} handR={[104, mix(-268, -96, sit)]} />
+      <At x={290} y={1700} s={1.3}>
+        <g transform={`scale(${1 + squash * 0.7} ${1 - squash})`}>
+          {seated ? <Seated color={C.ink} gap={C.ground} breathe={Math.sin(t * 2) * 4} bow={seg(f, 24, 56)} />
+            : <Person mono={C.ink} drop={seg(f, 4, 20) * 80} headTilt={8 * seg(f, 4, 20)} />}
+        </g>
       </At>
-      <g opacity={ip(f, [28, 36], [0, 1])}>
-        <At x={mix(270, 500, out) + walk * 420} y={mix(1600, 1720, out) - walk * 70} s={mix(0.7, 1.16, out)}>
-          <Person mono={C.teal} eye t={t} drop={-up * 14 - Math.abs(step) * 14} headTilt={-up * 8} lean={walk > 0 && walk < 1 ? 5 : 0}
-            footL={[-40 + step * 60, -Math.max(0, Math.cos(w)) * 36 * moving]} footR={[40 - step * 60, -Math.max(0, -Math.cos(w)) * 36 * moving]}
-            handL={[mix(-112 + step * 60, -168, up), mix(-268, -640, up)]} bendL={1}
-            handR={[mix(112 - step * 60, 168, up), mix(-268, -640, up)]} bendR={-1} />
+      <g opacity={ip(f, [40, 46], [0, 1])}>
+        <At x={mix(320, 640, out) + walk * 300} y={mix(1640, 1750, out) - walk * 80} s={mix(0.6, 1.12, out)}>
+          <g transform={`scale(${1 - settle(f, 76, 0.07)} ${1 + settle(f, 76, 0.1) - antic(f, 74, 8) * 0.07})`}>
+            <Person mono={C.teal} eye t={t} drop={-up * 14 - Math.abs(step) * 14} headTilt={-up * 8 + settle(f, 118, 6)} lean={moving * 5 - antic(f, 118, 10) * 7}
+              footL={[-40 + step * 60, -Math.max(0, Math.cos(w)) * 36 * moving]} footR={[40 - step * 60, -Math.max(0, -Math.cos(w)) * 36 * moving]}
+              handL={[mix(-112 + step * 60, -168, up), mix(-268, -640, up)]} bendL={1}
+              handR={[mix(112 - step * 60, 168, up), mix(-268, -640, up)]} bendR={-1} />
+          </g>
         </At>
       </g>
-      <Sparkles x={470} y={1200} f={f} from={38} />
+      <Sparkles x={480} y={1280} f={f} from={48} />
       <SmallCta />
     </g>
   );
 };
 
-/* 5. Agent runs the counter; owner relaxes; real shadow naps */
+/* 5. Agent is the hero; queue is small at the side; owner and real shadow rest */
 const Scene5: React.FC<S> = ({f, t}) => {
-  const wave = Math.sin(t * Math.PI * 2);
+  const enter = pop(f, 2, 22);
+  const tap = Math.sin(t * Math.PI * 3);
+  const wave = seg(f, 96, 112) * (1 - seg(f, 156, 174));
   return (
     <g>
-      <Bg t={t} wall={C.tealPale} town={['#BCE8DF', '#C9EDE4', '#8FD6CB']} horizon={1180} sunX={160} sunY={380} />
-      <Shop x={230} y={560} t={t} cool>
-        <At x={330} y={830} s={1.2}>
-          <Person mono={C.teal} eye t={t} drop={Math.abs(wave) * -8} headTilt={wave * 5}
-            handL={[-170, -400 + wave * 34]} bendL={-1} handR={[150, -430 - wave * 34]} bendR={1} />
-        </At>
-      </Shop>
-      {[0, 1, 2, 3].map((i) => {
-        const p = (f / 84 + i / 4) % 1;
-        return <Card key={i} x={mix(790, 900 + (i % 2) * 70, p)} y={mix(1060, 420, p)}
-          s={Math.sin(Math.min(1, p * 1.15) * Math.PI) * 0.9} kind="tick" rot={-10 + p * 20} />;
+      <Bg t={t} wall={C.tealPale} town={['#BCE8DF', '#C9EDE4', '#8FD6CB']} horizon={1180} sunX={150} sunY={400} />
+      <At x={400} y={640} s={0.92}><Shop x={0} y={0} t={t} cool /></At>
+      <Queue t={t} f={f} xs={[860, 940, 1020]} y={1470} s={0.56} served={f > 40} />
+      <At x={540} y={1660} s={1.56}>
+        <Cast skew={0.7} len={0.14}><Person mono={C.floorShade} /></Cast>
+        <g transform={`scale(${2 - enter} ${enter})`}>
+          <Person mono={C.teal} eye t={t} drop={Math.sin(t * 3) * 4} headTilt={Math.sin(t * 1.5) * 4 + wave * 6 + settle(f, 112, 5)}
+            handL={[mix(-30, -190, wave), mix(-372, -500 + Math.sin(t * 9) * 22, wave) + antic(f, 96) * 40]} bendL={1}
+            handR={[104, -396 + tap * 9]} bendR={1}
+            holdR={<g transform="translate(-30 2) rotate(-12)"><rect x={-62} y={-48} width={124} height={92} rx={14} fill={C.white} /><circle cx={-24} cy={-4} r={22} fill={C.teal} /><path d="M-34 -4 l8 8 l14 -16" stroke={C.white} strokeWidth={7} fill="none" strokeLinecap="round" /><rect x={8} y={-20} width={40} height={11} rx={5} fill={C.ink} opacity={0.5} /><rect x={8} y={2} width={28} height={11} rx={5} fill={C.ink} opacity={0.25} /></g>} />
+        </g>
+      </At>
+      {[0, 1, 2].map((i) => {
+        const p = (f / 90 + i / 3) % 1;
+        return <Card key={i} x={mix(720, 930, p)} y={mix(1010, 520 + i * 40, p) - Math.sin(p * Math.PI) * 60}
+          s={Math.sin(Math.min(1, p * 1.15) * Math.PI) * 0.85 * ip(f, [20, 34], [0, 1])} kind="tick" rot={-10 + p * 20} />;
       })}
-      <Queue t={t} f={f} xs={[640, 815, 985]} y={1570} s={0.76} served={f > 40} />
+      <At x={150} y={1610} s={0.86}>
+        <Cast skew={0.8} len={0.16}><Person mono={C.floorShade} /></Cast>
+        <Person {...ownerIdle(t)} mood="happy" headTilt={-5 + Math.sin(t * 2) * 2}
+          handR={[mix(126, 62, seg(f, 70, 100) * (1 - seg(f, 140, 170))), mix(-418, -482, seg(f, 70, 100) * (1 - seg(f, 140, 170)))]} />
+      </At>
       {/* real shadow napping on a pillow */}
-      <g transform={`translate(560 1790)`}>
+      <g transform="translate(560 1815)">
         <rect x={-92} y={-14} width={200} height={80} rx={36} fill={C.white} />
         <g transform={`translate(440 16) rotate(-90) scale(0.66 ${0.66 + Math.sin(t * 2) * 0.012})`}>
           <Person mono={C.ink} handL={[-40, -340]} bendL={-1} handR={[40, -330]} bendR={1} />
         </g>
         {[0, 1, 2].map((i) => { const p = (t * 0.45 + i / 3) % 1; return <text key={i} x={-90 - p * 50} y={-40 - p * 130} fontSize={36 + p * 40} fontFamily={FONT} fontWeight={900} fill={C.ink} opacity={Math.sin(p * Math.PI)}>z</text>; })}
       </g>
-      <At x={180} y={1650} s={1.1}>
-        <Cast skew={0.8} len={0.16}><Person mono={C.floorShade} /></Cast>
-        <Person {...ownerIdle(t)} mood="happy" headTilt={-5 + Math.sin(t * 2) * 2}
-          handR={[mix(126, 62, seg(f, 70, 100) * (1 - seg(f, 140, 170))), mix(-418, -482, seg(f, 70, 100) * (1 - seg(f, 140, 170)))]} />
-      </At>
       <SmallCta />
     </g>
   );
@@ -265,24 +276,38 @@ const SHOTS: Array<{start: number; end: number; Scene: React.FC<S>; wipe: string
   {start: 570, end: 780, Scene: Scene5, wipe: C.marigold, at: [690, 1000]},
   {start: 780, end: 900, Scene: Scene6, wipe: C.coral, at: [540, 1100]},
 ];
-const WIPE = 14, R = 2300;
+const WIPE = 22, R = 2300;
+/* one voice line per shot: public/voice/line1.mp3 ... line6.mp3 */
+const voiceFiles = () => {
+  const have = new Set(getStaticFiles().map((x) => x.name.replace(/\\/g, '/')));
+  return SHOTS.map((shot, i) => ({...shot, src: `voice/line${i + 1}.mp3`})).filter((v) => have.has(v.src));
+};
 
 export const TwoShadows: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / 30;
+  const voices = voiceFiles();
+  /* sound bed dips while a shot with a voice line is playing */
+  const bed = (f: number) => voices.reduce((v, {start, end}) =>
+    Math.min(v, ip(f, [start, start + 8, end - 8, end], [1, 0.28, 0.28, 1])), 1);
   return (
     <AbsoluteFill style={{backgroundColor: C.cream}}>
-      <Audio src={staticFile('audio.wav')} />
+      <Audio src={staticFile('audio.wav')} volume={bed} />
+      {voices.map(({src, start, end}) => (
+        <Sequence key={src} from={start + 4} durationInFrames={end - start - 4}>
+          <Audio src={staticFile(src)} />
+        </Sequence>
+      ))}
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         {SHOTS.map(({start, end, Scene, wipe, at}, i) => {
-          if (frame < start - 2 || frame >= end + WIPE) return null;
+          if (frame < start - 6 || frame >= end + WIPE) return null;
           const local = Math.max(0, frame - start);
-          const p = i === 0 ? 1 : seg(frame, start - 2, start + WIPE);
+          const p = i === 0 ? 1 : seg(frame, start - 6, start + WIPE - 6);
           return (
             <g key={i}>
-              {p < 1 && <circle cx={at[0]} cy={at[1]} r={R * seg(frame, start - 2, start + WIPE - 5)} fill={wipe} />}
               <clipPath id={`w${i}`}><circle cx={at[0]} cy={at[1]} r={R * p} /></clipPath>
               <g clipPath={p < 1 ? `url(#w${i})` : undefined}><Scene f={local} t={t} /></g>
+              {p > 0 && p < 1 && <circle cx={at[0]} cy={at[1]} r={R * p} fill="none" stroke={wipe} strokeWidth={22 * (1 - p) + 8} />}
             </g>
           );
         })}

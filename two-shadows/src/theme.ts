@@ -23,4 +23,9 @@ export const pop = (f: number, a: number, dur = 16) => {
   const x = ip(f, [a, a + dur], [0, 1]);
   return x <= 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
 };
+/** damped wobble after frame a: follow-through for heads, cards, landings */
+export const settle = (f: number, a: number, amp = 1) =>
+  f < a ? 0 : amp * Math.exp(-(f - a) / 9) * Math.sin((f - a) * 0.55);
+/** small dip before a move starts: anticipation, 0 -> 1 -> 0 */
+export const antic = (f: number, a: number, dur = 10) => Math.sin(ip(f, [a - dur, a], [0, 1]) * Math.PI);
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;

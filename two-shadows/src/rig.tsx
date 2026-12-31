@@ -6,6 +6,19 @@ import {C} from './theme';
 export type P = [number, number];
 export type Mood = 'calm' | 'tired' | 'happy' | 'surprised';
 
+/* mitten hand with thumb and two finger creases, turned along the forearm */
+export const Hand: React.FC<{at: P; from: P; skin: string; crease?: string}> = ({at, from, skin, crease}) => {
+  const a = (Math.atan2(at[1] - from[1], at[0] - from[0]) * 180) / Math.PI;
+  const up = Math.cos((a * Math.PI) / 180) >= 0 ? -1 : 1;
+  return (
+    <g transform={`translate(${at}) rotate(${a})`}>
+      <path d="M-12 -17 Q4 -23 22 -17 Q36 -12 34 0 Q36 14 20 18 Q2 22 -12 16 Z" fill={skin} />
+      <path d={`M-4 ${up * 12} Q6 ${up * 34} 18 ${up * 25} Q22 ${up * 18} 12 ${up * 12} Z`} fill={skin} />
+      {crease && <path d="M18 -5 L31 -5 M18 6 L31 6" stroke={crease} strokeWidth={3.5} strokeLinecap="round" />}
+    </g>
+  );
+};
+
 const limb = (s: P, h: P, l1: number, l2: number, bend: number): {e: P; h: P} => {
   const dx = h[0] - s[0], dy = h[1] - s[1];
   const d = Math.max(Math.abs(l1 - l2) + 1, Math.min(l1 + l2 - 0.5, Math.hypot(dx, dy)));
@@ -48,7 +61,7 @@ export const Person: React.FC<PersonProps> = ({
       <path d={`M${s} L${a.e} L${a.h}`} stroke={c(o.skin)} strokeWidth={31} />
       <path d={`M${s} L${s[0] + (a.e[0] - s[0]) * 0.82},${s[1] + (a.e[1] - s[1]) * 0.82}`}
         stroke={c(shade ? o.topShade : o.top)} strokeWidth={50} />
-      <circle cx={a.h[0]} cy={a.h[1]} r={21} fill={c(o.skin)} />
+      <Hand at={a.h} from={a.e} skin={c(o.skin)} crease={mono ? undefined : C.skinDark} />
     </g>
   );
   const foot = (p: P, dir: number) => (
@@ -111,6 +124,11 @@ export const Person: React.FC<PersonProps> = ({
           <circle cx={-66} cy={-566} r={15} fill={c(o.skin)} />
           <circle cx={66} cy={-566} r={15} fill={c(o.skin)} />
           <path d="M-66 -590 C-70 -656 70 -656 66 -590 C66 -532 40 -498 0 -498 C-40 -498 -66 -532 -66 -590 Z" fill={c(o.skin)} />
+          {!mono && (
+            <g fill="none" stroke={C.skinDark} strokeWidth={4} strokeLinecap="round">
+              <path d="M-70 -572 q-7 6 0 13" /><path d="M70 -572 q7 6 0 13" />
+            </g>
+          )}
           {/* hair: one clean shape */}
           {o.kind === 'saree' ? (
             <path d="M-70 -558 C-86 -668 -40 -668 0 -668 C50 -668 86 -650 70 -558 C62 -606 40 -626 6 -630 C-20 -598 -52 -596 -70 -558 Z" fill={c(o.hair)} />
@@ -129,9 +147,19 @@ export const Person: React.FC<PersonProps> = ({
               ) : mood === 'tired' || blink > 0.5 ? (
                 <g stroke={o.hair} strokeWidth={7} strokeLinecap="round" fill="none"><path d="M-40 -568 q12 9 24 0" /><path d="M16 -568 q12 9 24 0" /></g>
               ) : (
-                <g fill={o.hair}><ellipse cx={-28} cy={-567} rx={7.5} ry={mood === 'surprised' ? 11 : 9} /><ellipse cx={28} cy={-567} rx={7.5} ry={mood === 'surprised' ? 11 : 9} /></g>
+                <g>
+                  {[-28, 28].map((x) => (
+                    <g key={x}>
+                      <ellipse cx={x} cy={-567} rx={14} ry={mood === 'surprised' ? 15 : 11.5} fill={C.white} />
+                      <circle cx={x + 2} cy={-566} r={8} fill={o.hair} />
+                      <circle cx={x + 5} cy={-569} r={2.8} fill={C.white} />
+                      <path d={`M${x - 14} -572 Q${x} -585 ${x + 14} -572`} stroke={o.hair} strokeWidth={4.5} fill="none" strokeLinecap="round" />
+                    </g>
+                  ))}
+                </g>
               )}
               <path d="M2 -562 q10 18 -8 20" stroke={C.skinDark} strokeWidth={6} fill="none" strokeLinecap="round" />
+              {o.kind !== 'saree' && <path d="M-22 -656 Q10 -676 40 -652" stroke="#5A3D2E" strokeWidth={8} fill="none" strokeLinecap="round" />}
               <circle cx={-44} cy={-540} r={11} fill={C.coral} opacity={0.4} />
               <circle cx={44} cy={-540} r={11} fill={C.coral} opacity={0.4} />
               {o.kind === 'owner' && <path d="M0 -530 C-12 -542 -34 -538 -44 -520 C-28 -518 -12 -516 0 -524 C12 -516 28 -518 44 -520 C34 -538 12 -542 0 -530 Z" fill={o.hair} />}
@@ -146,7 +174,43 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {holdL && <g transform={`translate(${L.h})`}>{holdL}</g>}
         {arm(sR, R, true)}
-        {holdR && <g transform={`translate(${R.h})`}>{holdR}<circle cx={6} cy={4} r={15} fill={c(o.skin)} /></g>}
+        {holdR && (
+          <g transform={`translate(${R.h})`}>
+            {holdR}
+            {/* fingers wrapped round the front of the glass / phone */}
+            {[-6, 8, 22].map((y) => <rect key={y} x={-4} y={y - 6} width={30} height={12} rx={6} fill={c(o.skin)} stroke={mono ? undefined : C.skinDark} strokeWidth={2.5} />)}
+          </g>
+        )}
+      </g>
+    </g>
+  );
+};
+
+/* cross-legged rest, head bowed. Background-coloured edges keep every limb readable. */
+export const Seated: React.FC<{color: string; gap: string; breathe?: number; bow?: number}> = ({color, gap, breathe = 0, bow = 1}) => {
+  const line = (d: string, w: number) => (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={gap} strokeWidth={w + 16} /><path d={d} stroke={color} strokeWidth={w} />
+    </g>
+  );
+  const hy = -372 + bow * 34 + breathe;
+  return (
+    <g>
+      <path d={`M-52 ${-318 + breathe} Q0 ${-340 + breathe} 52 ${-318 + breathe} L60 -96 L-60 -96 Z`} fill={color} />
+      {line('M-48 -88 L-188 -62 L40 -22', 58)}
+      {line('M48 -88 L188 -62 L-40 -22', 58)}
+      <ellipse cx={68} cy={-18} rx={40} ry={19} fill={color} stroke={gap} strokeWidth={7} />
+      <ellipse cx={-68} cy={-18} rx={40} ry={19} fill={color} stroke={gap} strokeWidth={7} />
+      {line(`M-58 ${-296 + breathe} L-150 -188 L-170 -88`, 36)}
+      {line(`M58 ${-296 + breathe} L150 -188 L170 -88`, 36)}
+      <Hand at={[-174, -70]} from={[-164, -130]} skin={color} />
+      <Hand at={[174, -70]} from={[164, -130]} skin={color} />
+      <g transform={`translate(0 ${hy})`}>
+        <circle r={66} fill={color} stroke={gap} strokeWidth={9} />
+        <path d="M-66 -10 C-80 -76 -46 -100 -16 -92 C-4 -118 46 -116 52 -90 C80 -80 82 -40 64 -8 Z" fill={color} />
+        <g stroke={C.cream} strokeWidth={7} fill="none" strokeLinecap="round">
+          <path d="M-34 14 q11 10 22 0" /><path d="M12 14 q11 10 22 0" />
+        </g>
       </g>
     </g>
   );
