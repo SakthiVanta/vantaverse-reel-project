@@ -18,7 +18,10 @@ This repository is **public**. Never commit private links, credentials or custom
 |---|---|---|
 | Idea | Sakthi | tracker row |
 | Script and video code | Claude | branch `reel/<name>`, folder `<name>/`, `SCRIPT.md`, caption, pinned comment |
-| Audio | Muse | files in `<name>/public/`, pushed to the same branch, commit id reported |
+| Storyboard approval | Sakthi | approves the cast sheet and frames |
+| Audio request | Claude | GitHub issue `Audio: <name>` |
+| Audio | Muse | MP3s uploaded to Drive; file name posted on the issue |
+| Audio into git | Claude | files committed to `<name>/public/` on the reel branch |
 | Render | Claude | `<name>/rendered/<name>.mp4`, pushed to the same branch |
 | QA | Muse | video, cover and caption shown to Sakthi |
 | Publish | Muse | **only after Sakthi approves** |
@@ -60,7 +63,20 @@ your step is done.
   Each line is shorter than its scene (timings in `<name>/SCRIPT.md`).
 - Effects and music: one track `<name>/public/sfx.wav`, the length of the video,
   built from the library where possible. No copyrighted music.
-- Deliver through git on the reel branch, not as a zip alone.
+- Delivery: one zip `<name>-audio.zip` (`voice/line1.mp3` ..., `sfx.wav`) uploaded to Drive.
+
+### Audio handoff, step by step
+
+1. Sakthi approves the storyboard.
+2. Claude opens an issue `Audio: <name>` with the lines, timings and effects needed.
+3. Muse generates the audio, uploads the zip to Drive and comments the **file name**
+   on the issue. Give the Drive link to Sakthi in private, **never on GitHub**: this
+   repository is public.
+4. Sakthi passes it to Claude (link or downloaded zip).
+5. Claude commits the files to the reel branch, renders, pushes the MP4 and comments
+   the commit id on the issue.
+6. Muse does QA and shows Sakthi. Publish only after approval. Claude or Muse
+   closes the issue once the reel is published.
 
 ## 5. Delivery specification
 
